@@ -221,6 +221,15 @@ function toggleMenu() {
         menu.style.left = "0px";
     }
 }
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("sideMenu");
+    const button = document.querySelector(".menu-button");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.style.left = "-300px";
+    }
+});
 </script>
 </body>
 </html>
