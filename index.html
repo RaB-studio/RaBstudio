@@ -126,11 +126,24 @@
     font-size: 18px;
     line-height: 1.6;
 }
+        .menu-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: #e52d3a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
+}
     </style>
 </head>
 
 <body>
-
+<button class="menu-button" onclick="toggleMenu()">↔️</button>
     <header>
         <img
             src="RaB1.jpeg"
