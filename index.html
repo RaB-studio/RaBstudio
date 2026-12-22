@@ -3,102 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Raise a Beast | Official Website</title>
+
     <style>
         * {
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
             background: #090909;
             color: white;
             font-family: Arial, sans-serif;
         }
 
+        /* HEADER */
+
         header {
-    height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 25px;
-    border-bottom: 1px solid #292929;
-}
+            width: 100%;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 20px;
+            background: #090909;
+            border-bottom: 1px solid #292929;
         }
 
         .logo {
-    width: 100px;
-    height: 65px;
-    object-fit: contain;
-}
+            display: block;
+            width: 110px;
+            height: 70px;
+            object-fit: contain;
         }
 
+        /* MAIN SECTION */
+
         .hero {
-    min-height: 75vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
-}
-
-.hero h1 {
-    width: 100%;
-    text-align: center;
-    font-size: clamp(42px, 9vw, 85px);
-    margin: 0;
-    color: #e52d3a;
-}
-
-.hero p {
-    width: 100%;
-    text-align: center;
-    color: #aaa;
-    font-size: 18px;
-}
-
-.release {
-    width: 100%;
-    max-width: 500px;
-    margin-top: 30px;
-    border: 1px solid #e52d3a;
-    padding: 15px 20px;
-    border-radius: 8px;
-    text-align: center;
-}
+            width: 100%;
+            min-height: calc(100vh - 85px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 20px;
+        }
 
         .hero h1 {
-            font-size: clamp(42px, 9vw, 85px);
+            width: 100%;
             margin: 0;
             color: #e52d3a;
+            font-size: clamp(38px, 9vw, 85px);
+            text-align: center;
         }
 
         .hero p {
+            width: 100%;
+            margin-top: 20px;
             color: #aaa;
-            font-size: 18px;
+            font-size: clamp(15px, 3vw, 22px);
+            text-align: center;
         }
+
+        /* RELEASE */
 
         .release {
-            margin-top: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin-top: 35px;
+            padding: 18px 20px;
             border: 1px solid #e52d3a;
-            padding: 15px 35px;
             border-radius: 8px;
+            text-align: center;
+            font-size: 19px;
         }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .release {
+                font-size: 16px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-<header>
-    <img src="RaB1.jpeg" class="logo" alt="Raise a Beast">
-</header>
+    <header>
+        <img
+            src="RaB1.jpeg"
+            class="logo"
+            alt="Raise a Beast"
+        >
+    </header>
 
-<main class="hero">
-    <h1>RAISE A BEAST</h1>
-    <p>OFFICIAL WEBSITE</p>
-    <div class="release">COMING 2027</div>
-</main>
+    <main class="hero">
+
+        <h1>RAISE A BEAST</h1>
+
+        <p>OFFICIAL WEBSITE</p>
+
+        <div class="release">
+            COMING 2027
+        </div>
+
+    </main>
 
 </body>
 </html>
