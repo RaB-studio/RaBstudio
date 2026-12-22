@@ -131,19 +131,53 @@
     top: 15px;
     left: 15px;
     z-index: 1000;
-    background: #e52d3a;
+    background: transparent;
     color: white;
     border: none;
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-size: 22px;
+    padding: 0;
+    font-size: 25px;
     cursor: pointer;
+}
+        .side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    border-right: 2px solid #e52d3a;
+    z-index: 999;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s ease;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #292929;
+}
+
+.side-menu a:hover {
+    color: #e52d3a;
 }
     </style>
 </head>
 
 <body>
 <button class="menu-button" onclick="toggleMenu()">↔️</button>
+    <nav id="sideMenu" class="side-menu">
+    <a href="#">⭐ News</a>
+    <a href="#">🗣️ Languages</a>
+    <a href="#">📜 Updates and Release</a>
+    <a href="#">👥 About us</a>
+    <a href="#">☑️ How to join us?</a>
+    <a href="#">🗓️ Plans and future</a>
+</nav>
     <header>
         <img
             src="RaB1.jpeg"
