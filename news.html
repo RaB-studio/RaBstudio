@@ -64,11 +64,60 @@
         .back:hover {
             color: #e52d3a;
         }
+        .menu-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    border-right: 2px solid #e52d3a;
+    z-index: 999;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s ease;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #292929;
+}
+
+.side-menu a:hover {
+    color: #e52d3a;
+}
     </style>
 </head>
 
 <body>
+<button class="menu-button" onclick="toggleMenu()">↔️</button>
 
+<nav id="sideMenu" class="side-menu">
+    <a href="news.html">⭐ News</a>
+    <a href="#">🗣️ Languages</a>
+    <a href="#">📜 Updates and Release</a>
+    <a href="#">👥 About us</a>
+    <a href="#">☑️ How to join us?</a>
+    <a href="#">🗓️ Plans and future</a>
+</nav>
     <header>
         <h1>⭐ NEWS</h1>
         <p>RAISE A BEAST</p>
@@ -87,6 +136,25 @@
         <a href="index.html" class="back">⬅ Back to Home</a>
 
     </main>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
 
+    if (menu.style.left === "0px") {
+        menu.style.left = "-300px";
+    } else {
+        menu.style.left = "0px";
+    }
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("sideMenu");
+    const button = document.querySelector(".menu-button");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.style.left = "-300px";
+    }
+});
+</script>
 </body>
 </html>
