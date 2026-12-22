@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Languages | Raise a Beast</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #090909;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 35px 20px;
+            border-bottom: 2px solid #e52d3a;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #e52d3a;
+            font-size: 38px;
+            margin: 0;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .language {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            margin: 15px 0;
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .language:hover {
+            border-color: #e52d3a;
+            color: #e52d3a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #e52d3a;
+        }
+      .menu-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    border-right: 2px solid #e52d3a;
+    z-index: 999;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s ease;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #292929;
+}
+
+.side-menu a:hover {
+    color: #e52d3a;
+}
+    </style>
+</head>
+
+<body>
+<button class="menu-button" onclick="toggleMenu()">↔️</button>
+
+<nav id="sideMenu" class="side-menu">
+    <a href="news.html">⭐ News</a>
+    <a href="languages.html">🗣️ Languages</a>
+    <a href="#">📜 Updates and Release</a>
+    <a href="#">👥 About us</a>
+    <a href="#">☑️ How to join us?</a>
+    <a href="#">🗓️ Plans and future</a>
+</nav>
+    <header>
+        <h1>🗣️ LANGUAGES</h1>
+        <p>Choose your language</p>
+    </header>
+
+    <main>
+
+        <a href="index.html" class="language">
+            🇬🇧 English
+        </a>
+
+        <a href="index.html" class="language">
+            🇵🇱 Polski
+        </a>
+
+        <a href="index.html" class="language">
+            🇷🇺 Русский
+        </a>
+
+        <a href="index.html" class="back">
+            ⬅ Back to Home
+        </a>
+
+    </main>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+
+    if (menu.style.left === "0px") {
+        menu.style.left = "-300px";
+    } else {
+        menu.style.left = "0px";
+    }
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("sideMenu");
+    const button = document.querySelector(".menu-button");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.style.left = "-300px";
+    }
+});
+</script>
+</body>
+</html>
