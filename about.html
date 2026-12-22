@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>About Us | Raise a Beast</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #090909;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 2px solid #e52d3a;
+        }
+
+        header h1 {
+            color: #e52d3a;
+            font-size: 40px;
+            margin: 0;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .about-card {
+            background: #151515;
+            border: 1px solid #333;
+            border-left: 3px solid #e52d3a;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .about-card h2 {
+            color: #e52d3a;
+        }
+
+        .about-card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #e52d3a;
+        }
+      .menu-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    border-right: 2px solid #e52d3a;
+    z-index: 999;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s ease;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #292929;
+}
+
+.side-menu a:hover {
+    color: #e52d3a;
+}
+    </style>
+</head>
+
+<body>
+<button class="menu-button" onclick="toggleMenu()">↔️</button>
+
+<nav id="sideMenu" class="side-menu">
+    <a href="news.html">⭐ News</a>
+    <a href="languages.html">🗣️ Languages</a>
+    <a href="updates.html">📜 Updates and Release</a>
+    <a href="about.html">👥 About us</a>
+    <a href="#">☑️ How to join us?</a>
+    <a href="#">🗓️ Plans and future</a>
+</nav>
+    <header>
+        <h1>👥 ABOUT US</h1>
+        <p>Get to know Raise a Beast</p>
+    </header>
+
+    <main>
+
+        <div class="about-card">
+            <h2>Who are we?</h2>
+            <p>
+                We are the team behind Raise a Beast,
+                a Roblox game project built around creativity,
+                development and cooperation.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>Our Project</h2>
+            <p>
+                Raise a Beast is an independent project
+                focused on creating an enjoyable experience
+                for players around the world.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>Our Team</h2>
+            <p>
+                Our team consists of people with different
+                skills and backgrounds who work together
+                to bring Raise a Beast to life.
+            </p>
+        </div>
+
+        <a href="index.html" class="back">
+            ⬅ Back to Home
+        </a>
+
+    </main>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+
+    if (menu.style.left === "0px") {
+        menu.style.left = "-300px";
+    } else {
+        menu.style.left = "0px";
+    }
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("sideMenu");
+    const button = document.querySelector(".menu-button");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.style.left = "-300px";
+    }
+});
+</script>
+</body>
+</html>
