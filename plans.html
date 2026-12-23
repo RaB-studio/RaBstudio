@@ -1,1 +1,189 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans and Future | Raise a Beast</title>
+
+<style>
+body {
+    margin: 0;
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.menu-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    border-right: 2px solid #e52d3a;
+    z-index: 999;
+    padding: 75px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: left 0.3s ease;
+}
+
+.side-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #292929;
+}
+
+.side-menu a:hover {
+    color: #e52d3a;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 90px 20px 50px;
+}
+
+h1 {
+    text-align: center;
+    color: #e52d3a;
+    font-size: 36px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 45px;
+}
+
+.section {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.section h2 {
+    color: #e52d3a;
+    margin-top: 0;
+}
+
+.section p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.release {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+}
+
+.vision {
+    text-align: center;
+    font-size: 18px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    color: #e52d3a;
+    text-decoration: none;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-button" onclick="toggleMenu()">↔️</button>
+
+<nav id="sideMenu" class="side-menu">
+    <a href="news.html">⭐ News</a>
+    <a href="languages.html">🗣️ Languages</a>
+    <a href="updates.html">📜 Updates and Release</a>
+    <a href="about.html">👥 About us</a>
+    <a href="join.html">☑️ How to join us?</a>
+    <a href="plans.html">🗓️ Plans and future</a>
+</nav>
+
+<div class="container">
+
+<h1>🗓️ PLANS AND FUTURE</h1>
+<p class="subtitle">Where Raise a Beast is heading</p>
+
+<div class="section">
+    <h2>🚀 RELEASE</h2>
+    <div class="release">COMING IN 2027</div>
+</div>
+
+<div class="section">
+    <h2>🌍 OUR VISION</h2>
+    <p class="vision">
+        We want to develop Raise a Beast into a true universe —
+        one that captivates and brings together people from all around the world.
+    </p>
+</div>
+
+<div class="section">
+    <h2>🪐 FUTURE WORLDS</h2>
+    <p>Information is being prepared! 🛠️</p>
+</div>
+
+<div class="section">
+    <h2>✨ FUTURE FEATURES</h2>
+    <p>Information is being prepared! 🛠️</p>
+</div>
+
+<div class="section">
+    <h2>📈 LONG-TERM PLANS</h2>
+    <p>Information is being prepared! 🛠️</p>
+</div>
+
+<a class="back" href="index.html">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+
+    if (menu.style.left === "0px") {
+        menu.style.left = "-300px";
+    } else {
+        menu.style.left = "0px";
+    }
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("sideMenu");
+    const button = document.querySelector(".menu-button");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.style.left = "-300px";
+    }
+});
+</script>
+
+</body>
+</html>
+
