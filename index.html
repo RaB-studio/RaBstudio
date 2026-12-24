@@ -253,6 +253,27 @@ document.addEventListener("click", function(event) {
         menu.style.left = "-300px";
     }
 });
+    fetch("news.html")
+    .then(response => response.text())
+    .then(html => {
+        const parser = new DOMParser();
+        const newsPage = parser.parseFromString(html, "text/html");
+
+        const firstNews = newsPage.querySelector(".news-card");
+
+        if (firstNews) {
+            const title = firstNews.querySelector("h2");
+            const date = firstNews.querySelector('div[style*="text-align: right"] p');
+
+            if (title) {
+                document.getElementById("latest-title").textContent = title.textContent;
+            }
+
+            if (date) {
+                document.getElementById("latest-date").textContent = date.textContent;
+            }
+        }
+    });
 </script>
 </body>
 </html>
